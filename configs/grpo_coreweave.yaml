@@ -1,0 +1,18 @@
+# Stage 2: Online RL — CoreWeave 8xH100 production config
+# DAPO-style: no KL penalty, higher exploration
+# Multi-turn with structured verifier rewards
+# Estimated cost: ~$25/hr, budget 50-100 hours for meaningful training
+
+model: checkpoints/sft/final
+output-dir: checkpoints/grpo
+seeds: 10000
+num-generations: 16
+batch-size: 8
+lr: 3.0e-6
+epochs: 3
+max-completion-length: 256
+max-prompt-length: 1024
+beta: 0.0        # DAPO: no KL penalty
+report-to: wandb
+use-env-factory: true    # multi-turn (recommended)
+use-verifiers: true      # structured reward decomposition

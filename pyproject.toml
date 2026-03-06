@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distressed-credit-posttraining"
+version = "0.2.1"
+description = "Post-training pipeline: SFT warmup -> Online RL (GRPO) -> optional RS-SFT cleanup"
+requires-python = ">=3.10"
+dependencies = [
+    "distressed-credit-env>=0.1.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.1",
+    "transformers>=4.46",
+    "trl>=0.15",
+    "peft>=0.13",
+    "datasets>=3.0",
+    "bitsandbytes>=0.43",
+    "accelerate>=1.0",
+]
+openpipe = [
+    "requests>=2.31",
+]
+monitoring = [
+    "wandb",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+# Stage 1: SFT warmup
+distressed-credit-build-warmup = "distressed_credit_posttraining.sft_data:main"
+distressed-credit-train-sft = "distressed_credit_posttraining.train_sft:main"
+
+# Stage 2: Online RL
+distressed-credit-train-grpo = "distressed_credit_posttraining.train_grpo:main"
+
+# Stage 3: Cleanup RS-SFT (optional, NOT RL)
+distressed-credit-train-cleanup = "distressed_credit_posttraining.train_cleanup_sft:main"
+
+# Evaluation
+distressed-credit-evaluate = "distressed_credit_posttraining.evaluate:main"
+
+# Managed fine-tuning (RS-SFT via OpenPipe, NOT RL)
+distressed-credit-openpipe-upload = "distressed_credit_posttraining.openpipe_upload:main"
+
+# Preflight checks
+distressed-credit-preflight = "distressed_credit_posttraining.preflight:main"
+
+[tool.setuptools.packages.find]
+include = ["src*", "distressed_credit_posttraining*"]

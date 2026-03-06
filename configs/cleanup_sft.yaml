@@ -1,0 +1,14 @@
+# Stage 3: Cleanup RS-SFT (optional)
+# Rejection-sampled supervised fine-tuning on high-quality RL trajectories.
+# This is NOT RL — it is a distillation/cleanup pass.
+
+rollout-data: data/rl_rollouts.jsonl
+model: checkpoints/grpo/final
+output-dir: checkpoints/cleanup_sft
+top-pct: 0.2          # keep top 20% of episodes by reward
+min-recovery: 0.3     # minimum recovery rate to include
+epochs: 1             # short — just smoothing, not retraining
+batch-size: 4
+lr: 5.0e-6            # lower than SFT warmup to preserve RL gains
+max-seq-length: 2048
+report-to: none

@@ -1,0 +1,12 @@
+# Verifier weights for structured reward computation.
+# Each verifier produces a named score; the final reward is a weighted sum.
+# Adjust these to emphasize different aspects of agent behavior.
+
+format: 1.0         # Valid JSON output
+parser: 1.0         # Parseable into NegotiationAction
+legality: 1.0       # Action is legal in current state
+tool_use: 0.5       # Required fields provided correctly
+progress: 1.0       # Recovery improvement per step
+terminal: 1.0       # Final episode outcome quality
+efficiency: 0.3     # Penalizes excessive rounds
+constraint: 1.0     # Hard constraint violations (e.g., accepting bad deals)

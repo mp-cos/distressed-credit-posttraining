@@ -1,0 +1,20 @@
+# Stage 2: Online RL — Multi-turn environment-grounded training
+# This is the RECOMMENDED default path.
+#
+# The model generates full negotiation trajectories against the environment.
+# Reward is computed by structured verifiers, not a single opaque scalar.
+# DAPO-style: no KL penalty (beta=0), more exploration.
+
+model: checkpoints/sft/final
+output-dir: checkpoints/grpo
+seeds: 5000
+num-generations: 8
+batch-size: 4
+lr: 5.0e-6
+epochs: 1
+max-completion-length: 256
+max-prompt-length: 1024
+beta: 0.0
+report-to: none
+use-env-factory: true   # multi-turn is the default
+use-verifiers: true     # structured reward decomposition

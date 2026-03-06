@@ -1,0 +1,17 @@
+# Debug / smoke-test configuration
+# Single-turn mode, tiny dataset, for pipeline validation only.
+# NOT suitable for actual training — use grpo_multiturn.yaml instead.
+
+model: Qwen/Qwen2.5-7B-Instruct  # skip SFT warmup for smoke test
+output-dir: checkpoints/debug
+seeds: 10
+num-generations: 4
+batch-size: 2
+lr: 5.0e-6
+epochs: 1
+max-completion-length: 128
+max-prompt-length: 512
+beta: 0.0
+report-to: none
+# use-env-factory: false  # single-turn for fast iteration
+# use-verifiers: false     # simple reward for debugging

@@ -1,0 +1,13 @@
+# SFT warmup configuration
+# Teaches the base model the action JSON format and basic negotiation strategy
+
+model: Qwen/Qwen2.5-7B-Instruct
+data: data/sft_warmup.jsonl
+output-dir: checkpoints/sft
+epochs: 3
+batch-size: 4
+lr: 2.0e-5
+max-seq-length: 2048
+lora-r: 64
+lora-alpha: 128
+report-to: none  # set to "wandb" if wandb is configured

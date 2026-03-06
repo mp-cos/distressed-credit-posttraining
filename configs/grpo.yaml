@@ -1,0 +1,19 @@
+# Stage 2: Online RL — single GPU dev config
+# Single-turn mode for fast iteration during development.
+# For production training, use grpo_multiturn.yaml or grpo_coreweave.yaml.
+# NOTE: Single-turn is a pipeline validation / smoke-test mode,
+# NOT the recommended training configuration.
+
+model: checkpoints/sft/final
+output-dir: checkpoints/grpo
+seeds: 2000
+num-generations: 8
+batch-size: 4
+lr: 5.0e-6
+epochs: 1
+max-completion-length: 256
+max-prompt-length: 1024
+beta: 0.0       # DAPO: no KL penalty
+report-to: none # set to "wandb" if wandb is configured
+# use-env-factory: false  # single-turn for fast dev iteration
+# use-verifiers: false    # legacy reward for backward compat
